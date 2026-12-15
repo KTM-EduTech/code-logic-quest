@@ -13,26 +13,26 @@ An interactive Computer Science and Digital Citizenship classroom challenge for 
 
 1. Install dependencies:
    ```bash
-   npm install
+   bun install
    ```
 2. Start the development server on port 3000:
    ```bash
-   npm run dev
+   bun run dev
    ```
 3. Run type-checking, content validation, and production build:
    ```bash
-   npm run build
+   bun run build
    ```
 4. Preview the built `dist/` folder locally:
    ```bash
-   npm run preview
+   bun run preview
    ```
 
 ## Editing Scenarios & Content Validation
 
 All 32 scenarios live in `src/data/scenarios.json`, and quest descriptions, learning aims, and discussion questions live in `src/data/quests.ts`.
 
-Before building, `npm run build` runs `tsx scripts/validate-content.ts`. The build fails automatically unless:
+Before building, `bun run build` runs `tsx scripts/validate-content.ts`. The build fails automatically unless:
 
 - There are **32 scenarios** in total (**8 per quest** across `logic-explorers`, `code-breakers`, `digital-citizenship-junior`, and `digital-citizenship-senior`).
 - Every scenario has a **unique `id`**.
@@ -47,7 +47,7 @@ Before building, `npm run build` runs `tsx scripts/validate-content.ts`. The bui
 1. Push this repository to GitHub, GitLab, or Bitbucket (or run `vercel` from the project root).
 2. In Vercel project settings:
    - **Framework Preset**: `Vite`
-   - **Build Command**: `npm run build`
+   - **Build Command**: `bun run build`
    - **Output Directory**: `dist`
 3. No environment variables or API keys are required.
 4. Ensure your Vercel configuration does **not** add `X-Frame-Options: DENY` or `SAMEORIGIN` headers if you intend to embed the site inside Google Sites.
