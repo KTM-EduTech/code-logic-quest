@@ -122,7 +122,7 @@
     "correctAnswer": "Repeat 4 times",
     "wrongFeedback": {
       "Repeat 2 times": "Repeating 2 times only draws two sides of the square, leaving an L shape.",
-      "Repeat 3 times": "Repeating 3 times draws three sides, which is a triangle's count of sides, not a square.",
+      "Repeat 3 times": "Repeating 3 times draws only three sides of the square. One side is still missing, so the shape is not finished.",
       "Repeat 6 times": "Repeating 6 times makes the sprite draw over two sides twice."
     },
     "hints": [
@@ -628,26 +628,28 @@
     "id": "dcj-08",
     "quest": "digital-citizenship-junior",
     "topic": "Asking a trusted adult for help",
-    "type": "order",
+    "type": "choice",
     "title": "An Unknown Message in a Game",
     "story": "Maya gets a chat message from someone she does not know asking what school she attends. She feels unsure about what to do.",
-    "question": "Put the safest steps for Maya in the right order.",
-    "steps": [
-      "Tell a parent, carer, or teacher what happened.",
-      "Do not reply to the message.",
-      "Keep away from that chat until an adult helps."
+    "question": "What is the safest thing for Maya to do?",
+    "options": [
+      "Do not reply, and tell a trusted adult",
+      "Reply with her school name to be polite",
+      "Ask the person which school they go to",
+      "Keep the message a secret"
     ],
-    "correctAnswer": [
-      "Do not reply to the message.",
-      "Keep away from that chat until an adult helps.",
-      "Tell a parent, carer, or teacher what happened."
-    ],
+    "correctAnswer": "Do not reply, and tell a trusted adult",
+    "wrongFeedback": {
+      "Reply with her school name to be polite": "Your school name is private information. You do not have to be polite to someone who asks for it online.",
+      "Ask the person which school they go to": "Asking a question back keeps the chat going. It is safer not to reply at all.",
+      "Keep the message a secret": "You never have to deal with a worrying message on your own. A trusted adult can help."
+    },
     "hints": [
-      "The very first rule when an unknown person asks private questions is not to write back.",
-      "Step away from the chat screen before going to find help.",
-      "Finishing by telling a trusted adult lets them block or report it safely."
+      "Your school name is private information.",
+      "You do not have to answer messages from people you do not know.",
+      "Think about who could help Maya when she feels unsure."
     ],
-    "explanation": "Never reply to unknown people asking private questions. Step away from the chat and tell a trusted adult straight away."
+    "explanation": "Maya does not need to reply. Telling a parent, carer or teacher is always a good choice, and they can help her block or report the person."
   },
   {
     "id": "dcs-01",
@@ -842,27 +844,27 @@
     "id": "dcs-08",
     "quest": "digital-citizenship-senior",
     "topic": "Asking a trusted adult for help",
-    "type": "order",
+    "type": "choice",
     "title": "Handling an Uncomfortable Request",
     "story": "Isla receives a message from an older online player asking her to switch to a private video call and keep it secret from her parents.",
-    "question": "Put the four protective steps Isla should follow in the right order.",
-    "steps": [
-      "Tell a trusted adult, such as a parent, carer, or teacher, straight away.",
-      "Refuse the request and never move to a private call.",
-      "Block or mute the account with the adult's help.",
-      "Take a screenshot or note what happened without replying further."
+    "question": "What is the safest thing for Isla to do?",
+    "options": [
+      "Join the call for a minute to see who it is",
+      "Say no, but keep the message secret so nobody worries",
+      "Reply to ask why it has to be a secret",
+      "Do not join the call, and tell a trusted adult straight away"
     ],
-    "correctAnswer": [
-      "Refuse the request and never move to a private call.",
-      "Take a screenshot or note what happened without replying further.",
-      "Tell a trusted adult, such as a parent, carer, or teacher, straight away.",
-      "Block or mute the account with the adult's help."
-    ],
+    "correctAnswer": "Do not join the call, and tell a trusted adult straight away",
+    "wrongFeedback": {
+      "Join the call for a minute to see who it is": "Even a short private call is not safe with someone she only knows online.",
+      "Say no, but keep the message secret so nobody worries": "Saying no is a good start, but Isla should not keep this secret. A trusted adult will want to help.",
+      "Reply to ask why it has to be a secret": "Replying keeps the chat going. Being asked to keep a secret from parents is already a warning sign."
+    },
     "hints": [
-      "Anyone asking you to keep secrets from parents or switch to a private call is crossing a safety boundary—refuse first.",
-      "Save evidence (like a screenshot) before telling an adult and blocking.",
-      "Tell a trusted adult straight away so they can help you block the account safely."
+      "Being asked to keep a secret from your parents is a warning sign.",
+      "Isla does not have to explain herself or keep chatting.",
+      "Think about who can help Isla stay safe and report the player."
     ],
-    "explanation": "Never agree to secret chats or private calls. Save evidence, tell a trusted adult immediately, and block the account together."
+    "explanation": "Being asked to keep secrets is a warning sign, and it is not Isla's fault. A trusted adult can help her save the message, then block and report the player."
   }
 ]
