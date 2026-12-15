@@ -36,6 +36,8 @@ export interface BaseScenario {
 export interface ChoiceScenario extends BaseScenario {
   type: 'choice';
   options: string[];
+  /** Keep options in the written order, for example for Yes / No / Not sure. */
+  fixedOrder?: boolean;
   correctAnswer: string;
   wrongFeedback: Record<string, string>;
 }
