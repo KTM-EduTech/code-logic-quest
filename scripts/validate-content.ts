@@ -26,6 +26,10 @@ const FORBIDDEN_TERMS = [
   'api_key',
 ];
 
+// Options are shuffled on screen, so text must not refer to an option by letter or position.
+const OPTION_POSITION_PATTERN =
+  /\b(?:option|answer|choice)s?\s+(?:[A-D]|[1-4])\b|\b(?:first|second|third|fourth|last|top|bottom)\s+(?:option|answer|choice)\b|\b(?:all|none|both) of the above\b|\b[A-D] is (?:right|correct|wrong)\b/i;
+
 function countWords(text: string): number {
   return text
     .trim()
@@ -168,6 +172,22 @@ function validate(): void {
       }
     } else {
       errors.push(`${label} has invalid type "${String((scenario as { type?: unknown }).type)}".`);
+    }
+
+    if (scenario.type === 'choice') {
+      const texts = [
+        scenario.story,
+        scenario.question,
+        scenario.explanation,
+        ...(scenario.hints ?? []),
+        ...(scenario.options ?? []),
+        ...Object.values(scenario.wrongFeedback ?? {}),
+      ];
+      for (const text of texts) {
+        if (OPTION_POSITION_PATTERN.test(text)) {
+          errors.push(`${label} refers to an option by letter or position: "${text}"`);
+        }
+      }
     }
 
     const combinedText = [

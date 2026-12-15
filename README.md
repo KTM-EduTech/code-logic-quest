@@ -40,7 +40,10 @@ Before building, `bun run build` runs `tsx scripts/validate-content.ts`. The bui
 - Every `story` is **under 45 words**, written in clear British English.
 - Every scenario has **exactly 3 hints**.
 - Every `"choice"` scenario has 3 or 4 options, a matching `correctAnswer`, and specific `wrongFeedback` for each wrong option.
+- No `"choice"` text refers to an option by letter or position (such as "Option B").
 - Every `"order"` scenario has 3 to 5 steps, a matching `correctAnswer` sequence, and scrambled starting `steps`.
+
+Multiple-choice options are shuffled each time a challenge opens. To keep the written order (for example, Yes / No / Not sure), add `"fixedOrder": true` to that scenario. Steps in `"order"` scenarios are never shuffled.
 
 ## Deploying to Vercel
 

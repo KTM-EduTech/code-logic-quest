@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import type { QuestMeta, Scenario } from '../types.ts';
 import { scrollToTop } from '../utils/scroll.ts';
+import { shuffle } from '../utils/shuffle.ts';
 import { StarRating } from './QuestIcons.tsx';
 
 interface QuestViewProps {
@@ -23,6 +24,11 @@ interface QuestViewProps {
 }
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
+
+function getDisplayOptions(scenario: Scenario): string[] {
+  if (scenario.type !== 'choice') return [];
+  return scenario.fixedOrder ? scenario.options : shuffle(scenario.options);
+}
 
 function getStarsForAttempts(attempts: number): number {
   if (attempts <= 1) return 3;
@@ -47,6 +53,16 @@ export function QuestView({
 }: QuestViewProps) {
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const scenario = scenarios[currentIndex];
+
+  // Shuffle once each time a challenge opens. Keeping the order in state means that hints,
+  // feedback and theme changes never move the options.
+  const [display, setDisplay] = useState(() => ({
+    scenarioId: scenario.id,
+    options: getDisplayOptions(scenario),
+  }));
+  if (display.scenarioId !== scenario.id) {
+    setDisplay({ scenarioId: scenario.id, options: getDisplayOptions(scenario) });
+  }
 
   const [selectedOption, setSelectedOption] = useState<string>('');
   const [orderedSteps, setOrderedSteps] = useState<string[]>(() =>
@@ -327,7 +343,7 @@ export function QuestView({
             <fieldset className="min-w-0" disabled={feedback.status === 'correct'}>
               <legend className="sr-only">{scenario.question}</legend>
               <div className="space-y-3">
-                {scenario.options.map((option, idx) => {
+                {display.options.map((option, idx) => {
                   const isSelected = selectedOption === option;
                   const inputId = `${scenario.id}-opt-${idx}`;
                   return (
