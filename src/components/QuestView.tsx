@@ -9,6 +9,7 @@ import {
   Lightbulb,
 } from 'lucide-react';
 import type { QuestMeta, Scenario } from '../types.ts';
+import { scrollToTop } from '../utils/scroll.ts';
 import { StarRating } from './QuestIcons.tsx';
 
 interface QuestViewProps {
@@ -79,7 +80,8 @@ export function QuestView({
   useEffect(() => {
     if (prevIndexRef.current !== currentIndex) {
       prevIndexRef.current = currentIndex;
-      scenarioHeadingRef.current?.focus();
+      scenarioHeadingRef.current?.focus({ preventScroll: true });
+      scrollToTop();
     }
   }, [currentIndex]);
 
@@ -184,17 +186,31 @@ export function QuestView({
     }
   };
 
+  // Replaying a finished quest goes through all challenges in order. Otherwise, go to the
+  // next unsolved challenge, so a quest can only finish once every challenge is solved.
+  const [isReplay] = useState(() => scenarios.every((s) => starsByScenario[s.id]));
+
+  const getNextIndex = (): number | null => {
+    if (isReplay) {
+      return currentIndex + 1 < scenarios.length ? currentIndex + 1 : null;
+    }
+    const isUnsolved = (s: Scenario) => !starsByScenario[s.id];
+    const later = scenarios.findIndex((s, idx) => idx > currentIndex && isUnsolved(s));
+    const next = later >= 0 ? later : scenarios.findIndex(isUnsolved);
+    return next >= 0 ? next : null;
+  };
+  const nextIndex = getNextIndex();
+
   const handleNext = () => {
-    if (currentIndex + 1 < scenarios.length) {
-      setCurrentIndex((prev) => prev + 1);
-    } else {
+    if (nextIndex === null) {
       onFinishQuest();
+    } else {
+      setCurrentIndex(nextIndex);
     }
   };
 
   const existingBestStars = starsByScenario[scenario.id];
   const progressPercent = Math.round(((currentIndex + 1) / scenarios.length) * 100);
-  const isLastScenario = currentIndex === scenarios.length - 1;
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-8">
@@ -308,7 +324,7 @@ export function QuestView({
         {/* Interaction Area */}
         <div className="mt-4">
           {scenario.type === 'choice' ? (
-            <fieldset disabled={feedback.status === 'correct'}>
+            <fieldset className="min-w-0" disabled={feedback.status === 'correct'}>
               <legend className="sr-only">{scenario.question}</legend>
               <div className="space-y-3">
                 {scenario.options.map((option, idx) => {
@@ -352,7 +368,7 @@ export function QuestView({
                       >
                         {OPTION_LETTERS[idx]}
                       </span>
-                      <span className="flex-1 font-medium leading-snug">{option}</span>
+                      <span className="min-w-0 flex-1 font-medium leading-snug [overflow-wrap:anywhere]">{option}</span>
                       {isSelected ? (
                         <span className="text-sm font-bold text-[var(--ktm-text)] shrink-0">
                           Selected
@@ -542,7 +558,7 @@ export function QuestView({
                   onClick={handleNext}
                   className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[var(--ktm-btn-border)] bg-[var(--ktm-btn-bg)] px-6 py-2.5 text-base font-semibold text-[var(--ktm-btn-text)] hover:bg-[var(--ktm-btn-hover)] whitespace-nowrap cursor-pointer transition-colors"
                 >
-                  <span>{isLastScenario ? 'Finish quest' : 'Next challenge'}</span>
+                  <span>{nextIndex === null ? 'Finish quest' : 'Next challenge'}</span>
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </button>
               </div>

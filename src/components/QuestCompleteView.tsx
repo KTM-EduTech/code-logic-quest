@@ -21,11 +21,11 @@ export function QuestCompleteView({
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    headingRef.current?.focus();
+    headingRef.current?.focus({ preventScroll: true });
   }, []);
 
   const totalStars = scenarios.reduce(
-    (sum, s) => sum + (starsByScenario[s.id] ?? 1),
+    (sum, s) => sum + (starsByScenario[s.id] ?? 0),
     0
   );
   const maxStars = scenarios.length * 3;
@@ -73,7 +73,7 @@ export function QuestCompleteView({
           </h2>
           <ul className="mt-3 divide-y divide-[var(--ktm-border)] rounded-xl border border-[var(--ktm-border)] bg-[var(--ktm-surface)]">
             {scenarios.map((scenario, idx) => {
-              const stars = starsByScenario[scenario.id] ?? 1;
+              const stars = starsByScenario[scenario.id] ?? 0;
               return (
                 <li
                   key={scenario.id}

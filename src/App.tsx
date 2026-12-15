@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ConfirmResetBanner } from './components/ConfirmResetBanner.tsx';
 import { Footer } from './components/Footer.tsx';
 import { Header, type ActivePage } from './components/Header.tsx';
@@ -11,6 +11,7 @@ import scenariosData from './data/scenarios.json';
 import { useProgress } from './hooks/useProgress.ts';
 import { useTheme } from './hooks/useTheme.ts';
 import type { QuestId, Scenario } from './types.ts';
+import { scrollToTop } from './utils/scroll.ts';
 
 const ALL_SCENARIOS = scenariosData as Scenario[];
 
@@ -28,6 +29,20 @@ export default function App() {
   const [questStartIndex, setQuestStartIndex] = useState<number>(0);
   const [showResetConfirm, setShowResetConfirm] = useState<boolean>(false);
   const [statusAnnouncement, setStatusAnnouncement] = useState<string>('');
+
+  const mainRef = useRef<HTMLElement>(null);
+
+  // Show every new page from the top, and move focus off the button that has just gone
+  const previousPageRef = useRef<ActivePage>(activePage);
+  useEffect(() => {
+    if (previousPageRef.current === activePage) return;
+    previousPageRef.current = activePage;
+    // The completion page moves focus to its own heading
+    if (activePage !== 'complete') {
+      mainRef.current?.focus({ preventScroll: true });
+    }
+    scrollToTop();
+  }, [activePage]);
 
   const activeQuest = useMemo(
     () => QUESTS.find((q) => q.id === activeQuestId) ?? QUESTS[0],
@@ -63,6 +78,9 @@ export default function App() {
     setShowResetConfirm(false);
     setActivePage('home');
     setStatusAnnouncement('Progress cleared. Ready for a new player.');
+    // Needed here too, because the page does not change when resetting from home
+    mainRef.current?.focus({ preventScroll: true });
+    scrollToTop();
   };
 
   const handleNavigateHome = () => {
@@ -104,7 +122,7 @@ export default function App() {
         />
       ) : null}
 
-      <main id="main-content" className="flex-1">
+      <main ref={mainRef} id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
         {activePage === 'home' && (
           <HomeView
             quests={QUESTS}
