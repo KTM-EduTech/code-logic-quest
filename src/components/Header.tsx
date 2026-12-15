@@ -1,5 +1,13 @@
+import { useState } from 'react';
 import { Moon, RotateCcw, Sun } from 'lucide-react';
 import type { ThemeMode } from '../types.ts';
+
+// ImageKit trims the empty margin around the artwork and resizes it (3x for sharp screens)
+const LOGO_TRANSFORM = '?tr=w-860,h-860,cm-extract,x-82,y-98:w-192,h-192';
+const LOGOS: Record<ThemeMode, string> = {
+  light: `https://ik.imagekit.io/ktmedutech/Light%20Theme.png${LOGO_TRANSFORM}`,
+  dark: `https://ik.imagekit.io/ktmedutech/Dark%20Theme.png${LOGO_TRANSFORM}`,
+};
 
 export type ActivePage = 'home' | 'quest' | 'complete' | 'teacher';
 
@@ -23,15 +31,29 @@ export function Header({
   const isHomeActive = activePage === 'home' || activePage === 'quest' || activePage === 'complete';
   const isTeacherActive = activePage === 'teacher';
 
+  // If a school network blocks the image host, show the title alone instead of a broken image
+  const [logoFailed, setLogoFailed] = useState(false);
+
   return (
     <header className="border-b border-[var(--ktm-border)] bg-[var(--ktm-surface)]">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <button
           type="button"
           onClick={onNavigateHome}
-          className="min-h-[44px] text-left text-lg font-bold tracking-tight text-[var(--ktm-heading)] hover:opacity-85 sm:text-xl whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex min-h-[44px] items-center gap-2.5 text-left text-lg font-bold tracking-tight text-[var(--ktm-heading)] hover:opacity-85 sm:text-xl whitespace-nowrap shrink-0 cursor-pointer"
         >
-          Code &amp; Logic Quest
+          {!logoFailed ? (
+            <img
+              src={LOGOS[theme]}
+              alt=""
+              width={64}
+              height={64}
+              referrerPolicy="no-referrer"
+              onError={() => setLogoFailed(true)}
+              className="h-12 w-12 shrink-0 rounded-lg sm:h-16 sm:w-16"
+            />
+          ) : null}
+          <span>Code &amp; Logic Quest</span>
         </button>
 
         <nav

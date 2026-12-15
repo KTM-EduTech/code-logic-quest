@@ -66,5 +66,6 @@ Multiple-choice options are shuffled each time a challenge opens. To keep the wr
 ## Privacy & Shared Devices
 
 - No names, emails, or personal data are collected or requested.
+- The header logos and favicon load from KTM EduTech's ImageKit account. If that host is blocked, the app still works and shows the title without the logo.
 - Progress, stars, badges, and theme preference are saved locally under one versioned key (`code-logic-quest:v1`).
 - Pupils sharing classroom tablets can click **New player** in the header and confirm inside the page to reset stars and badges.
