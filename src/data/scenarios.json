@@ -1,0 +1,868 @@
+[
+  {
+    "id": "le-01",
+    "quest": "logic-explorers",
+    "topic": "Sequencing",
+    "type": "order",
+    "title": "Planting a Classroom Seed",
+    "story": "Amara is writing instructions for a class robot to plant a sunflower seed in a pot. Put the robot's steps in the right order.",
+    "question": "Put these steps in order from first to last so the seed grows properly.",
+    "steps": [
+      "Water the soil gently.",
+      "Push the seed into the soil.",
+      "Fill the pot with soil.",
+      "Cover the seed with soil."
+    ],
+    "correctAnswer": [
+      "Fill the pot with soil.",
+      "Push the seed into the soil.",
+      "Cover the seed with soil.",
+      "Water the soil gently."
+    ],
+    "hints": [
+      "Think about what the pot needs before you can put a seed inside.",
+      "First fill the pot, then place the seed in the soil.",
+      "Cover the seed before you pour water on top."
+    ],
+    "explanation": "Computers follow steps in order. First the pot needs soil, then the seed goes in, then soil covers it, and water comes last."
+  },
+  {
+    "id": "le-02",
+    "quest": "logic-explorers",
+    "topic": "Algorithms",
+    "type": "order",
+    "title": "Posting a Book Review",
+    "story": "Mateo wants to upload his book review to the class library page. His algorithm has four steps, but they are mixed up.",
+    "question": "Put Mateo's steps in the only order that works.",
+    "steps": [
+      "Click the Save button.",
+      "Type the book review.",
+      "Open the class library page.",
+      "Click Add New Review."
+    ],
+    "correctAnswer": [
+      "Open the class library page.",
+      "Click Add New Review.",
+      "Type the book review.",
+      "Click the Save button."
+    ],
+    "hints": [
+      "You cannot click buttons on a page before you open it.",
+      "Start by opening the class library page, then open the form for a new review.",
+      "Type your words before you click Save at the end."
+    ],
+    "explanation": "An algorithm is a clear set of steps. You must open the page and start a new review before typing and saving it."
+  },
+  {
+    "id": "le-03",
+    "quest": "logic-explorers",
+    "topic": "Patterns",
+    "type": "choice",
+    "title": "Bead Bracelet Pattern",
+    "story": "Priya makes a coding pattern with coloured beads. Her pattern goes: gold, blue, blue, gold, blue, blue, gold, blue.",
+    "question": "Which bead comes next in Priya's pattern?",
+    "options": [
+      "Gold bead",
+      "Blue bead",
+      "Green bead"
+    ],
+    "correctAnswer": "Blue bead",
+    "wrongFeedback": {
+      "Gold bead": "Look closely at the groups of beads. Each gold bead is followed by two blue beads. Only one blue bead has been placed after the last gold bead.",
+      "Green bead": "Green is not part of Priya's pattern. Check the two colours she repeats."
+    },
+    "hints": [
+      "Split the beads into small repeating groups of three.",
+      "Each group is: gold, blue, blue.",
+      "The last beads shown are gold, blue. One more bead finishes that group."
+    ],
+    "explanation": "The repeating rule is gold, blue, blue. Because the last two beads are gold and blue, the next bead must be blue."
+  },
+  {
+    "id": "le-04",
+    "quest": "logic-explorers",
+    "topic": "Debugging",
+    "type": "choice",
+    "title": "The Stuck Toy Rover",
+    "story": "Tariq programs a floor rover to reach a cone 3 squares ahead. He enters: Forward 1, Forward 1, Turn right, Forward 1. The rover misses the cone.",
+    "question": "Which step is the bug in Tariq's instructions?",
+    "options": [
+      "The first Forward 1",
+      "The Turn right step",
+      "The last Forward 1",
+      "All of the Forward 1 steps"
+    ],
+    "correctAnswer": "The Turn right step",
+    "wrongFeedback": {
+      "The first Forward 1": "The cone is straight ahead, so moving forward 1 square at the start is helpful.",
+      "The last Forward 1": "The rover needs 3 forward moves to reach 3 squares ahead. That last forward move is needed!",
+      "All of the Forward 1 steps": "Moving forward 3 times is right for a cone 3 squares ahead. Something else turned the rover off track."
+    },
+    "hints": [
+      "Count how many squares straight ahead the cone is.",
+      "The cone is straight ahead, so the rover does not need to turn at all.",
+      "Spot the one command that makes the rover face the wrong way."
+    ],
+    "explanation": "A bug is a mistake in code. Removing 'Turn right' leaves three Forward 1 steps, which takes the rover straight to the cone."
+  },
+  {
+    "id": "le-05",
+    "quest": "logic-explorers",
+    "topic": "Loops",
+    "type": "choice",
+    "title": "Square Drawing Shortcut",
+    "story": "Mei wants her turtle sprite to draw a square. She writes: Move 50 steps, Turn right 90 degrees, repeated over and over.",
+    "question": "How many times should Mei repeat those two blocks to draw one complete square?",
+    "options": [
+      "Repeat 2 times",
+      "Repeat 3 times",
+      "Repeat 4 times",
+      "Repeat 6 times"
+    ],
+    "correctAnswer": "Repeat 4 times",
+    "wrongFeedback": {
+      "Repeat 2 times": "Repeating 2 times only draws two sides of the square, leaving an L shape.",
+      "Repeat 3 times": "Repeating 3 times draws three sides, which is a triangle's count of sides, not a square.",
+      "Repeat 6 times": "Repeating 6 times makes the sprite draw over two sides twice."
+    },
+    "hints": [
+      "Each loop draws one side and turns one corner.",
+      "Count how many equal sides a square has.",
+      "A square has 4 sides and 4 corners."
+    ],
+    "explanation": "A loop repeats actions. Because a square has 4 sides and 4 right-angle turns, repeating the two blocks 4 times finishes the square."
+  },
+  {
+    "id": "le-06",
+    "quest": "logic-explorers",
+    "topic": "Conditions",
+    "type": "choice",
+    "title": "Rainy Breaktime Rule",
+    "story": "Kwame writes a rule for breaktime in his block-coding app. The rule uses an 'if / else' block to pick the right activity.",
+    "codeSnippet": "if <raining is true> then\n  say \"Play board games inside\"\nelse\n  say \"Play outside on the yard\"",
+    "question": "Today the sun is shining and raining is false. What will Kwame's program say?",
+    "options": [
+      "Play board games inside",
+      "Play outside on the yard",
+      "It will say both sentences",
+      "It will say nothing"
+    ],
+    "correctAnswer": "Play outside on the yard",
+    "wrongFeedback": {
+      "Play board games inside": "The 'then' branch only runs when raining is true. Today raining is false.",
+      "It will say both sentences": "An 'if / else' block picks only one branch, never both at once.",
+      "It will say nothing": "Because there is an 'else' branch, the program still knows what to do when raining is false."
+    },
+    "hints": [
+      "Check whether the condition <raining is true> matches today's weather.",
+      "When an 'if' check is false, the computer jumps to the 'else' part.",
+      "Read the message written inside the 'else' branch."
+    ],
+    "explanation": "A condition checks if something is true or false. Since raining is false, the computer skips 'then' and runs the 'else' instruction."
+  },
+  {
+    "id": "le-07",
+    "quest": "logic-explorers",
+    "topic": "Variables",
+    "type": "choice",
+    "title": "Counting House Points",
+    "story": "Sofia makes a maths quiz game. She creates a variable called 'points' to remember the player's score.",
+    "codeSnippet": "when green flag clicked\nset points to 0\nchange points by 5\nchange points by 2",
+    "question": "What number is stored in 'points' when this script finishes?",
+    "options": [
+      "2",
+      "5",
+      "7",
+      "52"
+    ],
+    "correctAnswer": "7",
+    "wrongFeedback": {
+      "2": "That only counts the last block. Remember that 'change points by 2' adds to the 5 already stored.",
+      "5": "Look at the last line. The score starts at 5 after the third line, then changes again.",
+      "52": "'Change by' adds numbers together like maths, rather than sticking digits side by side."
+    },
+    "hints": [
+      "Follow the value of 'points' from top to bottom.",
+      "After 'set points to 0' and 'change points by 5', points is 5.",
+      "Now add 2 more to 5."
+    ],
+    "explanation": "A variable stores a value that can change. Starting at 0, adding 5 makes 5, and adding 2 makes 7."
+  },
+  {
+    "id": "le-08",
+    "quest": "logic-explorers",
+    "topic": "Predicting Output",
+    "type": "order",
+    "title": "Tracing the Dancing Cat",
+    "story": "Yusuf wants his sprite to announce each step of a short dance. Look at the pseudocode below and trace what happens in order.",
+    "codeSnippet": "when green flag clicked\nsay \"Jump!\" for 1 second\nsay \"Clap!\" for 1 second\nsay \"Spin!\" for 1 second",
+    "question": "Put the speech bubbles in the order the sprite says them.",
+    "steps": [
+      "Spin!",
+      "Jump!",
+      "Clap!"
+    ],
+    "correctAnswer": [
+      "Jump!",
+      "Clap!",
+      "Spin!"
+    ],
+    "hints": [
+      "A computer reads block scripts from top to bottom.",
+      "Find the very first 'say' block under 'when green flag clicked'.",
+      "Jump comes first, then Clap, and Spin is at the bottom."
+    ],
+    "explanation": "Predicting output means tracing code from top to bottom. The sprite says Jump, then Clap, and finally Spin."
+  },
+  {
+    "id": "cb-01",
+    "quest": "code-breakers",
+    "topic": "Sequencing",
+    "type": "order",
+    "title": "Making Hot Toast Safely",
+    "story": "Aoife is programming a kitchen helper robot to make buttered toast. One wrong order could burn the toast or ruin the toaster.",
+    "question": "Put these 5 steps into the only safe and sensible order.",
+    "steps": [
+      "Spread butter on the warm toast.",
+      "Push the toaster lever down.",
+      "Put a slice of bread into the toaster.",
+      "Wait for the toast to pop up.",
+      "Place the toast onto a plate."
+    ],
+    "correctAnswer": [
+      "Put a slice of bread into the toaster.",
+      "Push the toaster lever down.",
+      "Wait for the toast to pop up.",
+      "Place the toast onto a plate.",
+      "Spread butter on the warm toast."
+    ],
+    "hints": [
+      "Start with the bread before turning on the toaster.",
+      "After pushing the lever down, you must wait for it to pop up before moving it.",
+      "Put the toast on a plate before spreading the butter."
+    ],
+    "explanation": "Exact sequencing prevents errors. The bread goes in, heats up, pops out, moves to a plate, and is buttered last."
+  },
+  {
+    "id": "cb-02",
+    "quest": "code-breakers",
+    "topic": "Algorithms",
+    "type": "order",
+    "title": "Checking a Quiz Score",
+    "story": "Kofi is designing a spelling quiz algorithm. It needs to reset the score, ask a question, check the reply, and then show the result.",
+    "question": "Order the four steps of Kofi's quiz algorithm from start to finish.",
+    "steps": [
+      "Check if the typed spelling matches the answer.",
+      "Show the final score on screen.",
+      "Set the score variable to 0.",
+      "Ask the pupil to type the word."
+    ],
+    "correctAnswer": [
+      "Set the score variable to 0.",
+      "Ask the pupil to type the word.",
+      "Check if the typed spelling matches the answer.",
+      "Show the final score on screen."
+    ],
+    "hints": [
+      "Every quiz should clear old points at the very beginning.",
+      "You cannot check an answer until you ask the pupil to type it.",
+      "Show the final score only after checking the answer."
+    ],
+    "explanation": "Good algorithms prepare variables first, gather input, process the check, and display the final output at the end."
+  },
+  {
+    "id": "cb-03",
+    "quest": "code-breakers",
+    "topic": "Patterns",
+    "type": "choice",
+    "title": "Growing Staircase Pattern",
+    "story": "Hana builds a digital staircase out of blocks. Step 1 uses 1 block. Step 2 uses 3 blocks. Step 3 uses 6 blocks. Step 4 uses 10 blocks.",
+    "question": "How many blocks will Step 5 use?",
+    "options": [
+      "12 blocks",
+      "14 blocks",
+      "15 blocks",
+      "16 blocks"
+    ],
+    "correctAnswer": "15 blocks",
+    "wrongFeedback": {
+      "12 blocks": "Check how much the total increases each time: +2, then +3, then +4. Adding 2 gives too little.",
+      "14 blocks": "You added 4 again, just like Step 4. Notice that the amount added grows by 1 each step.",
+      "16 blocks": "That adds 6 instead of 5. Look closely at the jump between Step 3 and Step 4."
+    },
+    "hints": [
+      "Write down how many blocks are added each time: +2, +3, +4...",
+      "From Step 3 to Step 4, 4 blocks were added (6 + 4 = 10).",
+      "For Step 5, add 5 blocks to 10."
+    ],
+    "explanation": "Each new step adds one more block than the jump before (+2, +3, +4, +5). Adding 5 to 10 gives 15 blocks."
+  },
+  {
+    "id": "cb-04",
+    "quest": "code-breakers",
+    "topic": "Debugging",
+    "type": "choice",
+    "title": "The Disappearing Timer",
+    "story": "Liam wrote a countdown script that should count down from 3 to 0. When he runs it, the number gets bigger instead of smaller!",
+    "codeSnippet": "set timer to 3\nrepeat 3 times\n  change timer by 1\n  wait 1 second\nend\nsay timer",
+    "question": "Which change fixes the bug so the timer counts down to 0?",
+    "options": [
+      "Change 'repeat 3 times' to 'repeat 4 times'",
+      "Change 'change timer by 1' to 'change timer by -1'",
+      "Change 'set timer to 3' to 'set timer to 0'",
+      "Move 'wait 1 second' above 'set timer to 3'"
+    ],
+    "correctAnswer": "Change 'change timer by 1' to 'change timer by -1'",
+    "wrongFeedback": {
+      "Change 'repeat 3 times' to 'repeat 4 times'": "Repeating 4 times will still make the number grow upwards instead of counting down.",
+      "Change 'set timer to 3' to 'set timer to 0'": "Starting at 0 and adding 1 three times counts up to 3, not down to 0.",
+      "Move 'wait 1 second' above 'set timer to 3'": "Moving the wait block only delays the start; the timer will still increase."
+    },
+    "hints": [
+      "Look at the block inside the loop that alters the variable 'timer'.",
+      "Right now the script adds 1 each second: 3 becomes 4, 5, 6.",
+      "To count down, you need to subtract 1 each time."
+    ],
+    "explanation": "Using 'change timer by -1' subtracts 1 on every repeat: 3 becomes 2, then 1, then 0."
+  },
+  {
+    "id": "cb-05",
+    "quest": "code-breakers",
+    "topic": "Loops",
+    "type": "choice",
+    "title": "Nested Stamp Grid",
+    "story": "Zoya uses a loop inside another loop to stamp stars across a game screen.",
+    "codeSnippet": "repeat 3 times\n  repeat 4 times\n    stamp star\n  end\n  change y by -40\nend",
+    "question": "How many stars will Zoya's script stamp in total?",
+    "options": [
+      "7 stars",
+      "12 stars",
+      "16 stars",
+      "40 stars"
+    ],
+    "correctAnswer": "12 stars",
+    "wrongFeedback": {
+      "7 stars": "Be careful not to add 3 + 4. The inner loop of 4 runs every single time the outer loop repeats.",
+      "16 stars": "That would be 4 rows of 4. Check the outer loop's repeat number.",
+      "40 stars": "40 is how far the sprite moves down each row, not the number of stars."
+    },
+    "hints": [
+      "First find how many stars the inner loop stamps in one row.",
+      "One row stamps 4 stars. The outer loop runs 3 rows.",
+      "Multiply 3 rows by 4 stars per row."
+    ],
+    "explanation": "A nested loop runs the inner loop completely during each pass of the outer loop. 3 rows of 4 stars equals 12 stars."
+  },
+  {
+    "id": "cb-06",
+    "quest": "code-breakers",
+    "topic": "Conditions",
+    "type": "choice",
+    "title": "Prize Wheel Selection",
+    "story": "Sami codes a school fair prize game. When the player finishes with 'tickets' = 15, this script runs.",
+    "codeSnippet": "if <tickets > 20> then\n  say \"Gold Badge\"\nelse\n  if <tickets > 10> then\n    say \"Silver Badge\"\n  else\n    say \"Sticker\"",
+    "question": "What prize message will appear when tickets is 15?",
+    "options": [
+      "Gold Badge",
+      "Silver Badge",
+      "Sticker",
+      "Gold Badge and Silver Badge"
+    ],
+    "correctAnswer": "Silver Badge",
+    "wrongFeedback": {
+      "Gold Badge": "15 is not greater than 20, so the first 'if' condition is false.",
+      "Sticker": "Check the second condition: is 15 greater than 10? Yes, so it does not reach the final 'else'.",
+      "Gold Badge and Silver Badge": "Only one branch of an 'if / else' chain can run."
+    },
+    "hints": [
+      "Test the first condition with tickets = 15: is 15 greater than 20?",
+      "Since 15 > 20 is false, follow the 'else' branch to the next 'if'.",
+      "Now test whether 15 is greater than 10."
+    ],
+    "explanation": "15 is not greater than 20, so the computer checks the second condition. Because 15 is greater than 10, it says 'Silver Badge'."
+  },
+  {
+    "id": "cb-07",
+    "quest": "code-breakers",
+    "topic": "Variables",
+    "type": "choice",
+    "title": "Swapping Two Scores",
+    "story": "Nadia wants to swap the values in two variables: 'teamA' (10) and 'teamB' (25). She creates a helper variable called 'temp'.",
+    "codeSnippet": "set temp to teamA\nset teamA to teamB\nset teamB to temp",
+    "question": "After all three lines run, what are the values of teamA and teamB?",
+    "options": [
+      "teamA is 10, teamB is 10",
+      "teamA is 25, teamB is 25",
+      "teamA is 25, teamB is 10",
+      "teamA is 10, teamB is 25"
+    ],
+    "correctAnswer": "teamA is 25, teamB is 10",
+    "wrongFeedback": {
+      "teamA is 10, teamB is 10": "Line 2 copies teamB (25) into teamA, so teamA cannot stay 10.",
+      "teamA is 25, teamB is 25": "That happens if you forget 'temp'. Here, 'temp' saved 10 before teamA was overwritten.",
+      "teamA is 10, teamB is 25": "That was the starting state before the swap script ran."
+    },
+    "hints": [
+      "Trace each variable line by line: start with teamA = 10, teamB = 25.",
+      "Line 1 saves 10 inside 'temp'. Line 2 changes teamA to 25.",
+      "Line 3 sets teamB to the value saved in 'temp'."
+    ],
+    "explanation": "Using a temporary variable keeps a safe copy of teamA (10) so teamB can receive it after teamA becomes 25."
+  },
+  {
+    "id": "cb-08",
+    "quest": "code-breakers",
+    "topic": "Predicting Output",
+    "type": "choice",
+    "title": "Tracing a Loop with a Condition",
+    "story": "Lucas wrote a script that adds bonus coins only on certain rounds. Trace the code carefully from start to finish.",
+    "codeSnippet": "set coins to 2\nrepeat 3 times\n  change coins by 3\n  if <coins > 7> then\n    change coins by 1\n  end\nend\nsay coins",
+    "question": "What final number will the sprite say?",
+    "options": [
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "correctAnswer": "13",
+    "wrongFeedback": {
+      "11": "11 ignores the 'if <coins > 7>' bonus inside the loop. Check rounds 2 and 3.",
+      "12": "You counted the bonus once, but does 'coins > 7' happen on both round 2 and round 3?",
+      "14": "Check round 1 carefully: 2 + 3 is 5, which is not greater than 7 yet."
+    },
+    "hints": [
+      "Round 1: coins starts at 2, add 3 to get 5. Is 5 > 7? No.",
+      "Round 2: 5 + 3 = 8. Is 8 > 7? Yes, so add 1 more to get 9.",
+      "Round 3: start from 9, add 3, then check if the result is still > 7."
+    ],
+    "explanation": "Round 1 gives 5. Round 2 reaches 8, triggers the > 7 bonus to become 9. Round 3 reaches 12, triggers the bonus again, ending on 13."
+  },
+  {
+    "id": "dcj-01",
+    "quest": "digital-citizenship-junior",
+    "topic": "Strong passwords",
+    "type": "choice",
+    "title": "Choosing a Reading Club Password",
+    "story": "Chidi needs a new password for his school reading club account. He wants a password that is hard for others to guess.",
+    "question": "Which password is the strongest choice for Chidi?",
+    "options": [
+      "123456",
+      "chidi",
+      "PurpleTiger!84",
+      "password"
+    ],
+    "correctAnswer": "PurpleTiger!84",
+    "wrongFeedback": {
+      "123456": "Simple number lists like 123456 are one of the first things people guess.",
+      "chidi": "Never use your own name as a password, because people who know you can guess it easily.",
+      "password": "The word 'password' is too short and very easy to guess."
+    },
+    "hints": [
+      "Strong passwords avoid real names and easy number patterns.",
+      "Look for a mix of upper and lower case letters, numbers, and a symbol.",
+      "Two fun words joined with a symbol and numbers make a great password."
+    ],
+    "explanation": "PurpleTiger!84 is long and mixes capital letters, small letters, a symbol, and numbers without using Chidi's real name."
+  },
+  {
+    "id": "dcj-02",
+    "quest": "digital-citizenship-junior",
+    "topic": "Private information",
+    "type": "choice",
+    "title": "Filling in a Game Profile",
+    "story": "Freya joins a safe puzzle website used by her class. The profile page asks for a nickname so other players know her score.",
+    "question": "Which nickname keeps Freya's private information safe?",
+    "options": [
+      "Freya_OakwoodPrimary",
+      "Freya_14_ParkRoad",
+      "SunnyOwl99",
+      "FreyaSmith2017"
+    ],
+    "correctAnswer": "SunnyOwl99",
+    "wrongFeedback": {
+      "Freya_OakwoodPrimary": "Sharing your real name and school name gives away private details about where you go.",
+      "Freya_14_ParkRoad": "Never put your home street address or house number in an online profile.",
+      "FreyaSmith2017": "Using your full name and birth year shares private personal information."
+    },
+    "hints": [
+      "Private information includes your full name, school, address, and birthday.",
+      "A safe nickname invents something fun instead of using real personal details.",
+      "Pick the option with zero clues about Freya's real name, school, or street."
+    ],
+    "explanation": "SunnyOwl99 is fun and creative without revealing Freya's real name, address, school, or birth year."
+  },
+  {
+    "id": "dcj-03",
+    "quest": "digital-citizenship-junior",
+    "topic": "Kindness online",
+    "type": "choice",
+    "title": "Teamwork in a Quiz Game",
+    "story": "Omar is playing a maths team game on the class tablets. One teammate makes a mistake and loses a point for the team.",
+    "question": "What is the kindest message Omar can send in the class chat?",
+    "options": [
+      "You ruined our whole score!",
+      "Good try! We can get the next one together.",
+      "Why did you even click that?",
+      "I do not want you on my team."
+    ],
+    "correctAnswer": "Good try! We can get the next one together.",
+    "wrongFeedback": {
+      "You ruined our whole score!": "Blaming a teammate can hurt their feelings. We should be just as kind online as in person.",
+      "Why did you even click that?": "That sounds cross and unhelpful. Encourage teammates instead.",
+      "I do not want you on my team.": "Leaving someone out makes them feel sad. Kind words keep games fun for everyone."
+    },
+    "hints": [
+      "Think about what you would say kindly face to face in the classroom.",
+      "Look for words that encourage your teammate rather than blaming them.",
+      "Everyone makes mistakes while learning—choose the supportive reply."
+    ],
+    "explanation": "Online kindness means treating people with respect through the screen. Encouraging teammates helps everyone enjoy learning."
+  },
+  {
+    "id": "dcj-04",
+    "quest": "digital-citizenship-junior",
+    "topic": "Suspicious messages",
+    "type": "choice",
+    "title": "The Surprise Prize Pop-Up",
+    "story": "Ananya is researching dinosaurs on a tablet. A bright flashing box pops up saying: 'You won a free bike! Click here now!'",
+    "question": "What should Ananya do straight away?",
+    "options": [
+      "Click the box to claim the bike",
+      "Type her home address so it can be posted",
+      "Do not click it, and tell a trusted adult",
+      "Send the link to her friends"
+    ],
+    "correctAnswer": "Do not click it, and tell a trusted adult",
+    "wrongFeedback": {
+      "Click the box to claim the bike": "Surprise prize pop-ups are often tricks. Clicking them can open unsafe pages.",
+      "Type her home address so it can be posted": "Never type your home address into a pop-up box.",
+      "Send the link to her friends": "Sharing a suspicious pop-up could trick your friends too."
+    },
+    "hints": [
+      "If something sounds too good to be true, it is usually a trick.",
+      "Do not tap unknown prize boxes or enter personal details.",
+      "Always get help from a teacher, parent, or carer."
+    ],
+    "explanation": "Unexpected prize pop-ups are suspicious. Closing or leaving them untouched and telling a trusted adult keeps you safe."
+  },
+  {
+    "id": "dcj-05",
+    "quest": "digital-citizenship-junior",
+    "topic": "Checking facts",
+    "type": "order",
+    "title": "Fact-Checking an Amazing Claim",
+    "story": "Noah reads a post claiming that octopuses can fly across gardens at night. He wants to check if it is true before sharing it in class.",
+    "question": "Put Noah's three fact-checking steps in the best order.",
+    "steps": [
+      "Decide not to share the post because reliable sources disagree.",
+      "Pause and ask: does this sound believable?",
+      "Check a trusted encyclopaedia or ask a teacher."
+    ],
+    "correctAnswer": [
+      "Pause and ask: does this sound believable?",
+      "Check a trusted encyclopaedia or ask a teacher.",
+      "Decide not to share the post because reliable sources disagree."
+    ],
+    "hints": [
+      "Before checking books or sharing, start by pausing to think about the claim.",
+      "Next, look up the facts in a trusted book, school site, or with a teacher.",
+      "Finally, decide whether to share it based on what you found."
+    ],
+    "explanation": "Pause first, check a trusted source second, and only share information once you know it is true."
+  },
+  {
+    "id": "dcj-06",
+    "quest": "digital-citizenship-junior",
+    "topic": "Screen-time balance",
+    "type": "choice",
+    "title": "When the Timer Rings",
+    "story": "Layla has been playing a puzzle game for 30 minutes. Her timer rings for dinner, and her eyes feel a little tired.",
+    "question": "What is the healthiest choice for Layla?",
+    "options": [
+      "Turn up the brightness and keep playing",
+      "Save her game, put the tablet down, and join dinner",
+      "Hide the tablet under a pillow and play secretly",
+      "Switch straight to watching videos instead"
+    ],
+    "correctAnswer": "Save her game, put the tablet down, and join dinner",
+    "wrongFeedback": {
+      "Turn up the brightness and keep playing": "Brighter screens can tire your eyes even more when you need a break.",
+      "Hide the tablet under a pillow and play secretly": "Taking breaks on time helps your eyes, sleep, and family time.",
+      "Switch straight to watching videos instead": "Switching to another screen does not give your eyes and brain a proper rest."
+    },
+    "hints": [
+      "Healthy screen habits balance digital play with meals, rest, and offline time.",
+      "Notice that Layla's eyes feel tired and dinner is ready.",
+      "Putting the screen away gives both her eyes and mind a break."
+    ],
+    "explanation": "Stopping when the timer rings helps balance screen time with healthy meals, eye rest, and time with family."
+  },
+  {
+    "id": "dcj-07",
+    "quest": "digital-citizenship-junior",
+    "topic": "Giving credit",
+    "type": "choice",
+    "title": "Using a Friend's Drawing",
+    "story": "Tunde makes a digital poster about woodland animals. He wants to include an owl picture that his classmate Maya drew on the tablet.",
+    "question": "What should Tunde do before putting Maya's owl on his poster?",
+    "options": [
+      "Take it without asking and write his own name under it",
+      "Ask Maya's permission and write 'Owl drawing by Maya'",
+      "Crop out Maya's signature so it looks neat",
+      "Change the owl's colour so he does not need to mention Maya"
+    ],
+    "correctAnswer": "Ask Maya's permission and write 'Owl drawing by Maya'",
+    "wrongFeedback": {
+      "Take it without asking and write his own name under it": "Pretending someone else's artwork is yours is unfair and dishonest.",
+      "Crop out Maya's signature so it looks neat": "Removing the creator's name hides who made the artwork.",
+      "Change the owl's colour so he does not need to mention Maya": "Even with small changes, the original drawing still belongs to Maya."
+    },
+    "hints": [
+      "Imagine how you would feel if someone used your drawing without saying so.",
+      "Creators deserve permission and credit for their work.",
+      "Look for the choice that asks nicely and names the artist."
+    ],
+    "explanation": "Asking permission and naming the creator shows respect for their hard work and creativity."
+  },
+  {
+    "id": "dcj-08",
+    "quest": "digital-citizenship-junior",
+    "topic": "Asking a trusted adult for help",
+    "type": "order",
+    "title": "An Unknown Message in a Game",
+    "story": "Maya gets a chat message from someone she does not know asking what school she attends. She feels unsure about what to do.",
+    "question": "Put the safest steps for Maya in the right order.",
+    "steps": [
+      "Tell a parent, carer, or teacher what happened.",
+      "Do not reply to the message.",
+      "Keep away from that chat until an adult helps."
+    ],
+    "correctAnswer": [
+      "Do not reply to the message.",
+      "Keep away from that chat until an adult helps.",
+      "Tell a parent, carer, or teacher what happened."
+    ],
+    "hints": [
+      "The very first rule when an unknown person asks private questions is not to write back.",
+      "Step away from the chat screen before going to find help.",
+      "Finishing by telling a trusted adult lets them block or report it safely."
+    ],
+    "explanation": "Never reply to unknown people asking private questions. Step away from the chat and tell a trusted adult straight away."
+  },
+  {
+    "id": "dcs-01",
+    "quest": "digital-citizenship-senior",
+    "topic": "Strong passwords",
+    "type": "choice",
+    "title": "Upgrading a Weak School Login",
+    "story": "Ethan uses 'Football2026' for both his coding club account and his home music app. He learns it is safer to update his passwords.",
+    "question": "What is the best way for Ethan to protect his accounts?",
+    "options": [
+      "Keep the same password so he never forgets it",
+      "Use a different long passphrase with symbols for each account",
+      "Swap one letter for a number, like F00tball2026",
+      "Share his password with his best friend as a backup"
+    ],
+    "correctAnswer": "Use a different long passphrase with symbols for each account",
+    "wrongFeedback": {
+      "Keep the same password so he never forgets it": "If one account is guessed or leaked, reusing the same password puts other accounts at risk.",
+      "Swap one letter for a number, like F00tball2026": "Common letter-for-number swaps on a single word are still easy for cracking programs to guess.",
+      "Share his password with his best friend as a backup": "Passwords should stay private between you and your parents or carers."
+    },
+    "hints": [
+      "Using the exact same password in two places is risky.",
+      "Long passphrases made of unrelated words plus numbers and symbols are much stronger.",
+      "Choose the option that gives each account its own strong passphrase."
+    ],
+    "explanation": "Unique, long passphrases for each account ensure that even if one service has a problem, your other accounts stay protected."
+  },
+  {
+    "id": "dcs-02",
+    "quest": "digital-citizenship-senior",
+    "topic": "Private information",
+    "type": "choice",
+    "title": "Checking a Class Photo Before Posting",
+    "story": "Zara took a photo of her science project to put on the school newsletter site. In the background, her home street sign and badge are visible.",
+    "question": "What should Zara check and change before the photo goes online?",
+    "options": [
+      "Post it right away because her project looks great",
+      "Retake or crop the photo so no street sign or school badge shows",
+      "Add her full address in the caption instead",
+      "Ask a stranger online if the photo looks safe"
+    ],
+    "correctAnswer": "Retake or crop the photo so no street sign or school badge shows",
+    "wrongFeedback": {
+      "Post it right away because her project looks great": "Background clues in photos can accidentally reveal private locations.",
+      "Add her full address in the caption instead": "Never publish your home address online.",
+      "Ask a stranger online if the photo looks safe": "Do not share private photos with strangers; ask a trusted adult instead."
+    },
+    "hints": [
+      "Always inspect the background of a photo before uploading it.",
+      "Street signs and badges can reveal where someone lives or goes to school.",
+      "Keeping only the science project in frame protects Zara's privacy."
+    ],
+    "explanation": "Checking photo backgrounds stops accidental sharing of location clues like street signs, house numbers, or badges."
+  },
+  {
+    "id": "dcs-03",
+    "quest": "digital-citizenship-senior",
+    "topic": "Kindness online",
+    "type": "choice",
+    "title": "Standing Up in Group Chat",
+    "story": "In a class project chat, someone posts an unkind joke about Bilal's accent on a voice clip. Several pupils see the message.",
+    "question": "What is the most helpful and responsible action to take?",
+    "options": [
+      "Reply with laughing emojis so you fit in",
+      "Send a kind message supporting Bilal and tell a teacher",
+      "Post an angry insult back at the other pupil",
+      "Forward the joke to another group"
+    ],
+    "correctAnswer": "Send a kind message supporting Bilal and tell a teacher",
+    "wrongFeedback": {
+      "Reply with laughing emojis so you fit in": "Laughing along can make bullying feel acceptable and hurts Bilal even more.",
+      "Post an angry insult back at the other pupil": "Fighting back with insults can make the argument worse.",
+      "Forward the joke to another group": "Forwarding unkind messages spreads the hurt to even more people."
+    },
+    "hints": [
+      "Think about how to support Bilal without starting another argument.",
+      "Being an upstander means showing kindness and getting a trusted adult involved.",
+      "Look for the option that combines support for Bilal with telling a teacher."
+    ],
+    "explanation": "Supporting the person who was targeted and reporting unkind behaviour to a teacher stops mean behaviour without escalating it."
+  },
+  {
+    "id": "dcs-04",
+    "quest": "digital-citizenship-senior",
+    "topic": "Suspicious messages",
+    "type": "choice",
+    "title": "Spotting a Fake Account Email",
+    "story": "Chloe receives a message saying: 'URGENT! Your school tablet account will close in 1 hour! Click bit-example-link to enter your password now!'",
+    "question": "Which clue shows this message is a suspicious phishing attempt?",
+    "options": [
+      "It mentions a tablet",
+      "It rushes her and asks for her password through a strange link",
+      "It arrived in the afternoon",
+      "It uses capital letters in one word"
+    ],
+    "correctAnswer": "It rushes her and asks for her password through a strange link",
+    "wrongFeedback": {
+      "It mentions a tablet": "Real school notices can mention tablets too, so that alone is not a clue.",
+      "It arrived in the afternoon": "Real messages can arrive at any time of day.",
+      "It uses capital letters in one word": "While shouting in caps looks odd, the real danger is the rush and the password request."
+    },
+    "hints": [
+      "Look at what the message is pressuring Chloe to hand over.",
+      "Genuine schools never ask for your password through an urgent link.",
+      "Urgency ('in 1 hour!') plus a strange link asking for passwords is a classic warning sign."
+    ],
+    "explanation": "Phishing messages create false panic and send strange links to steal passwords. Never click them—show a trusted adult."
+  },
+  {
+    "id": "dcs-05",
+    "quest": "digital-citizenship-senior",
+    "topic": "Checking facts",
+    "type": "order",
+    "title": "Verifying a Viral Science Story",
+    "story": "Riya sees a video claiming that drinking sparkling water turns bones invisible. She wants to test whether this claim is reliable.",
+    "question": "Put Riya's four verification steps in order from first to last.",
+    "steps": [
+      "Share only verified facts with her science group.",
+      "Look up the claim on two trusted science or museum websites.",
+      "Read past the dramatic headline to see who wrote it.",
+      "Notice there is no real scientific evidence provided."
+    ],
+    "correctAnswer": [
+      "Read past the dramatic headline to see who wrote it.",
+      "Look up the claim on two trusted science or museum websites.",
+      "Notice there is no real scientific evidence provided.",
+      "Share only verified facts with her science group."
+    ],
+    "hints": [
+      "First look closely at the post itself—who made it and what lies beyond the headline?",
+      "Next, cross-check the claim using two trusted sources.",
+      "After spotting the lack of evidence, finish by sharing only true facts."
+    ],
+    "explanation": "Checking who created a post, comparing trusted sources, and looking for real evidence stops false stories from spreading."
+  },
+  {
+    "id": "dcs-06",
+    "quest": "digital-citizenship-senior",
+    "topic": "Screen-time balance",
+    "type": "choice",
+    "title": "Late-Night Notifications",
+    "story": "Samira notices she feels sleepy in maths because her tablet keeps buzzing with game notifications after bedtime.",
+    "question": "Which plan gives Samira better sleep and screen-time balance?",
+    "options": [
+      "Keep the tablet beside her pillow on loud volume",
+      "Charge the tablet outside her bedroom and turn on quiet bedtime mode",
+      "Check every message quickly at midnight so she does not miss out",
+      "Drink more sugary juice before bed"
+    ],
+    "correctAnswer": "Charge the tablet outside her bedroom and turn on quiet bedtime mode",
+    "wrongFeedback": {
+      "Keep the tablet beside her pillow on loud volume": "Buzzes and bright screens near your bed interrupt deep sleep.",
+      "Check every message quickly at midnight so she does not miss out": "Waking up to read notifications makes it harder for your brain to rest.",
+      "Drink more sugary juice before bed": "That can keep you awake longer and does not solve the buzzing tablet."
+    },
+    "hints": [
+      "Removing distractions from the bedroom helps your brain switch off for sleep.",
+      "Think about both where the tablet rests and how notifications behave at night.",
+      "Charging outside the bedroom with quiet mode removes night-time buzzes."
+    ],
+    "explanation": "Keeping devices out of the bedroom overnight and muting notifications protects healthy sleep and daytime focus."
+  },
+  {
+    "id": "dcs-07",
+    "quest": "digital-citizenship-senior",
+    "topic": "Giving credit",
+    "type": "choice",
+    "title": "Music for a History Slideshow",
+    "story": "Leo is building a history presentation. He finds a free song labelled 'Creative Commons — Attribution Required (BY)' by composer Hana Sato.",
+    "question": "What must Leo include if he uses Hana Sato's music in his slideshow?",
+    "options": [
+      "Nothing, because the file was free to download",
+      "A clear credit line naming Hana Sato and the song title",
+      "His own name next to the music track",
+      "A secret code instead of the composer's name"
+    ],
+    "correctAnswer": "A clear credit line naming Hana Sato and the song title",
+    "wrongFeedback": {
+      "Nothing, because the file was free to download": "'Free to use' does not always mean 'no credit needed'. Attribution Required means you must name the creator.",
+      "His own name next to the music track": "Claiming someone else's music as your own breaks the licence and is unfair.",
+      "A secret code instead of the composer's name": "A credit must clearly name the actual creator so others can find their work."
+    },
+    "hints": [
+      "Look at the word 'Attribution' in the Creative Commons label.",
+      "Attribution means saying clearly who made the work.",
+      "Pick the option that names Hana Sato and the track."
+    ],
+    "explanation": "Attribution licences let you use creative work for free as long as you give clear credit to the original creator."
+  },
+  {
+    "id": "dcs-08",
+    "quest": "digital-citizenship-senior",
+    "topic": "Asking a trusted adult for help",
+    "type": "order",
+    "title": "Handling an Uncomfortable Request",
+    "story": "Isla receives a message from an older online player asking her to switch to a private video call and keep it secret from her parents.",
+    "question": "Put the four protective steps Isla should follow in the right order.",
+    "steps": [
+      "Tell a trusted adult, such as a parent, carer, or teacher, straight away.",
+      "Refuse the request and never move to a private call.",
+      "Block or mute the account with the adult's help.",
+      "Take a screenshot or note what happened without replying further."
+    ],
+    "correctAnswer": [
+      "Refuse the request and never move to a private call.",
+      "Take a screenshot or note what happened without replying further.",
+      "Tell a trusted adult, such as a parent, carer, or teacher, straight away.",
+      "Block or mute the account with the adult's help."
+    ],
+    "hints": [
+      "Anyone asking you to keep secrets from parents or switch to a private call is crossing a safety boundary—refuse first.",
+      "Save evidence (like a screenshot) before telling an adult and blocking.",
+      "Tell a trusted adult straight away so they can help you block the account safely."
+    ],
+    "explanation": "Never agree to secret chats or private calls. Save evidence, tell a trusted adult immediately, and block the account together."
+  }
+]

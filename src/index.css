@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --ktm-bg: #ffffff;
+  --ktm-surface: #ffffff;
+  --ktm-surface-subtle: #f5f7fa;
+  --ktm-text: #1c2b42;
+  --ktm-text-muted: #42526b;
+  --ktm-heading: #1c2b42;
+  --ktm-btn-bg: #1c2b42;
+  --ktm-btn-text: #ffffff;
+  --ktm-btn-border: #1c2b42;
+  --ktm-btn-hover: #293e5e;
+  --ktm-gold: #b08b26;
+  --ktm-border: #cbd5e1;
+  --ktm-border-control: #64748b;
+  --ktm-focus-ring: #1c2b42;
+  --ktm-code-bg: #f1f5f9;
+}
+
+.dark {
+  --ktm-bg: #07080c;
+  --ktm-surface: #1c2b42;
+  --ktm-surface-subtle: #111b2b;
+  --ktm-text: #f8fafc;
+  --ktm-text-muted: #cbd5e1;
+  --ktm-heading: #d4af37;
+  --ktm-btn-bg: #1c2b42;
+  --ktm-btn-text: #ffffff;
+  --ktm-btn-border: #d4af37;
+  --ktm-btn-hover: #253856;
+  --ktm-gold: #d4af37;
+  --ktm-border: #334a6e;
+  --ktm-border-control: #94a3b8;
+  --ktm-focus-ring: #d4af37;
+  --ktm-code-bg: #0b111c;
+}
+
+@theme inline {
+  --font-sans: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-mono: "Poppins", ui-monospace, SFMono-Regular, monospace;
+  --color-ktm-bg: var(--ktm-bg);
+  --color-ktm-surface: var(--ktm-surface);
+  --color-ktm-surface-subtle: var(--ktm-surface-subtle);
+  --color-ktm-text: var(--ktm-text);
+  --color-ktm-text-muted: var(--ktm-text-muted);
+  --color-ktm-heading: var(--ktm-heading);
+  --color-ktm-btn-bg: var(--ktm-btn-bg);
+  --color-ktm-btn-text: var(--ktm-btn-text);
+  --color-ktm-btn-border: var(--ktm-btn-border);
+  --color-ktm-btn-hover: var(--ktm-btn-hover);
+  --color-ktm-gold: var(--ktm-gold);
+  --color-ktm-border: var(--ktm-border);
+  --color-ktm-border-control: var(--ktm-border-control);
+  --color-ktm-focus-ring: var(--ktm-focus-ring);
+  --color-ktm-code-bg: var(--ktm-code-bg);
+}
+
+@layer base {
+  html {
+    font-family: "Poppins", system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    background-color: var(--ktm-bg);
+    color: var(--ktm-text);
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100%;
+    font-family: "Poppins", system-ui, -apple-system, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    background-color: var(--ktm-bg);
+    color: var(--ktm-text);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--ktm-heading);
+    text-wrap: balance;
+  }
+
+  *:focus-visible {
+    outline: 3px solid var(--ktm-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
