@@ -149,7 +149,8 @@ export default function CaseApp() {
       </main>
 
       <footer className="border-t border-[var(--ktm-border)] bg-[var(--ktm-surface)]">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-4 text-sm text-[var(--ktm-text-muted)] sm:px-6">
+        {/* The right padding keeps this text clear of itch.io's fullscreen button. */}
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-1 py-4 pl-4 pr-16 text-sm text-[var(--ktm-text-muted)] sm:pl-6">
           <span>No sign-in. Progress stays in this browser.</span>
           <span className="font-semibold text-[var(--ktm-text)]">KTM EduTech</span>
         </div>
