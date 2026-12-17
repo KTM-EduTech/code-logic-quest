@@ -737,20 +737,20 @@
     "quest": "digital-citizenship-senior",
     "topic": "Suspicious messages",
     "type": "choice",
-    "title": "Spotting a Fake Account Email",
+    "title": "Spotting a Fake Account Message",
     "story": "Chloe receives a message saying: 'URGENT! Your school tablet account will close in 1 hour! Click bit-example-link to enter your password now!'",
     "question": "Which clue shows this message is a suspicious phishing attempt?",
     "options": [
       "It mentions a tablet",
       "It rushes her and asks for her password through a strange link",
       "It arrived in the afternoon",
-      "It uses capital letters in one word"
+      "It mentions her school"
     ],
     "correctAnswer": "It rushes her and asks for her password through a strange link",
     "wrongFeedback": {
       "It mentions a tablet": "Real school notices can mention tablets too, so that alone is not a clue.",
       "It arrived in the afternoon": "Real messages can arrive at any time of day.",
-      "It uses capital letters in one word": "While shouting in caps looks odd, the real danger is the rush and the password request."
+      "It mentions her school": "Real messages from school mention it too, so that alone is not a clue."
     },
     "hints": [
       "Look at what the message is pressuring Chloe to hand over.",
