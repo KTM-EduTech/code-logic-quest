@@ -1,0 +1,141 @@
+[
+  {
+    "id": "case1-01",
+    "quest": "digital-citizenship-senior",
+    "topic": "Suspicious messages",
+    "type": "choice",
+    "title": "Spot the Clue",
+    "story": "Chloe is finishing her homework when a message pops up on her tablet. It says it is from the school, but something feels wrong.",
+    "codeSnippet": "From: Tablet Team (help@tablet-team.example)\n\nURGENT! Your school tablet account will close in 1 hour!\nEnter your password here now: tablet-check.example",
+    "snippetLabel": "Evidence: the message",
+    "question": "Which clue is the strongest warning sign?",
+    "options": [
+      "It talks about her school tablet",
+      "It wants her password in a hurry",
+      "It arrived while she was doing homework",
+      "It says it comes from a whole team"
+    ],
+    "correctAnswer": "It wants her password in a hurry",
+    "wrongFeedback": {
+      "It talks about her school tablet": "Real school messages can mention tablets too, so this does not tell us much.",
+      "It arrived while she was doing homework": "Real and fake messages can both arrive at any time of day.",
+      "It says it comes from a whole team": "Anyone can type a team name. Look at what the message is asking Chloe to do."
+    },
+    "hints": [
+      "Look at what the message wants Chloe to hand over.",
+      "Tricksters often rush people so they do not stop to think.",
+      "Which clue joins time pressure with a request for something private?"
+    ],
+    "explanation": "Rushing someone for a password is a classic phishing trick. Phishing means pretending to be someone trustworthy to steal information."
+  },
+  {
+    "id": "case1-02",
+    "quest": "digital-citizenship-senior",
+    "topic": "Checking facts",
+    "type": "order",
+    "title": "Investigate Safely",
+    "story": "Chloe wants to find out whether the message is real. A good detective pauses first, then collects clues, then takes them to someone who can help.",
+    "question": "Put Chloe's four steps in the safest order.",
+    "steps": [
+      "Show the clues to a trusted adult, who contacts the school.",
+      "Look closely at the sender and what they want.",
+      "Follow the school's advice on reporting the message.",
+      "Stop, and do not tap the link."
+    ],
+    "correctAnswer": [
+      "Stop, and do not tap the link.",
+      "Look closely at the sender and what they want.",
+      "Show the clues to a trusted adult, who contacts the school.",
+      "Follow the school's advice on reporting the message."
+    ],
+    "hints": [
+      "The safest first move is to pause.",
+      "Chloe needs to collect her clues before she can show them to anyone.",
+      "The school can only give advice after somebody has contacted it."
+    ],
+    "explanation": "Stop, look, ask, report. The adult should use contact details they already have, never the ones inside the suspicious message."
+  },
+  {
+    "id": "case1-03",
+    "quest": "digital-citizenship-senior",
+    "topic": "Suspicious messages",
+    "type": "choice",
+    "title": "Make the Call",
+    "story": "Before Chloe can find an adult, a second message arrives. The sender is trying even harder to rush her.",
+    "codeSnippet": "LAST CHANCE! Reply YES in 5 minutes to keep your account.",
+    "snippetLabel": "Evidence: the second message",
+    "question": "What should Chloe do now?",
+    "options": [
+      "Reply YES so the account stays open",
+      "Reply and ask who is sending it",
+      "Leave it unanswered and show an adult",
+      "Forward it to classmates so they can check it"
+    ],
+    "correctAnswer": "Leave it unanswered and show an adult",
+    "wrongFeedback": {
+      "Reply YES so the account stays open": "A reply tells the sender that someone is reading, and they may push harder.",
+      "Reply and ask who is sending it": "A trickster will not give an honest answer, and replying keeps the chat going.",
+      "Forward it to classmates so they can check it": "Forwarding spreads the trap. Somebody else might tap the link."
+    },
+    "hints": [
+      "Any reply shows the sender that Chloe is there.",
+      "Passing the message around could put other people at risk.",
+      "Think about who can help without the sender knowing."
+    ],
+    "explanation": "You never have to reply to a message that pressures you. Keep it as evidence and show it to an adult you trust."
+  },
+  {
+    "id": "case1-04",
+    "quest": "digital-citizenship-senior",
+    "topic": "Asking a trusted adult for help",
+    "type": "choice",
+    "title": "Omar's Secret",
+    "story": "Chloe's classmate Omar looks worried. He got the same message an hour ago and typed in his password. He is afraid of getting into trouble.",
+    "question": "What is the best thing for Chloe to say?",
+    "options": [
+      "“Don't tell anyone, or you will be in big trouble.”",
+      "“Let's tell a teacher now. You were tricked.”",
+      "“Wait a week and see if anything happens.”",
+      "“Give me your password and I will check for you.”"
+    ],
+    "correctAnswer": "“Let's tell a teacher now. You were tricked.”",
+    "wrongFeedback": {
+      "“Don't tell anyone, or you will be in big trouble.”": "Fear keeps people quiet, and that gives the trickster more time.",
+      "“Wait a week and see if anything happens.”": "Someone could use the account during that week. Acting quickly helps.",
+      "“Give me your password and I will check for you.”": "Chloe means well, but passwords should not be shared with friends."
+    },
+    "hints": [
+      "Omar needs kindness as well as help.",
+      "The sooner the account is protected, the better.",
+      "Who could help Omar lock the trickster out today?"
+    ],
+    "explanation": "Anyone can be tricked, and it is not Omar's fault. Telling a trusted adult quickly is the best way to limit the harm."
+  },
+  {
+    "id": "case1-05",
+    "quest": "digital-citizenship-senior",
+    "topic": "Strong passwords",
+    "type": "choice",
+    "title": "Lock the Account",
+    "story": "A teacher helps Omar get back into his account. His old password was Football2026, and he used it for his music app as well.",
+    "question": "How should Omar protect both accounts?",
+    "options": [
+      "Change it to Football2027 on both accounts",
+      "Make a new, different passphrase for each one",
+      "Choose one very strong new password for both accounts",
+      "Change the school password and leave the music app"
+    ],
+    "correctAnswer": "Make a new, different passphrase for each one",
+    "wrongFeedback": {
+      "Change it to Football2027 on both accounts": "Changing one number is easy to guess when the old password is known.",
+      "Choose one very strong new password for both accounts": "Strong is good, but if one account leaks, the other is open too.",
+      "Change the school password and leave the music app": "The trickster knows the old password, so the music app is still at risk."
+    },
+    "hints": [
+      "The trickster may try the old password in other places.",
+      "A small change to an old password is easy to guess.",
+      "What would keep one account safe even if the other had a problem?"
+    ],
+    "explanation": "A long passphrase made of unrelated words is hard to guess, and using a different one each time keeps a single leak from spreading. Case closed!"
+  }
+]

@@ -21,6 +21,8 @@ interface QuestViewProps {
   onCompleteScenario: (scenarioId: string, starsEarned: number) => void;
   onFinishQuest: () => void;
   onBackHome: () => void;
+  backLabel?: string;
+  finishLabel?: string;
 }
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
@@ -50,6 +52,8 @@ export function QuestView({
   onCompleteScenario,
   onFinishQuest,
   onBackHome,
+  backLabel = 'Back to quests',
+  finishLabel = 'Finish quest',
 }: QuestViewProps) {
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const scenario = scenarios[currentIndex];
@@ -237,7 +241,7 @@ export function QuestView({
           className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border-2 border-[var(--ktm-border-control)] bg-[var(--ktm-surface)] px-3.5 py-2 text-base font-semibold text-[var(--ktm-text)] hover:bg-[var(--ktm-surface-subtle)] whitespace-nowrap cursor-pointer transition-colors"
         >
           <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>Back to quests</span>
+          <span>{backLabel}</span>
         </button>
 
         <div className="text-right">
@@ -325,7 +329,7 @@ export function QuestView({
         {scenario.codeSnippet ? (
           <div className="mt-4 rounded-lg border border-[var(--ktm-border-control)] bg-[var(--ktm-code-bg)] p-4">
             <p className="mb-1.5 text-sm font-semibold text-[var(--ktm-text-muted)]">
-              Code script
+              {scenario.snippetLabel ?? 'Code script'}
             </p>
             <pre className="overflow-x-auto whitespace-pre-wrap break-words font-mono text-base leading-relaxed text-[var(--ktm-text)]">
               <code>{scenario.codeSnippet}</code>
@@ -574,7 +578,7 @@ export function QuestView({
                   onClick={handleNext}
                   className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[var(--ktm-btn-border)] bg-[var(--ktm-btn-bg)] px-6 py-2.5 text-base font-semibold text-[var(--ktm-btn-text)] hover:bg-[var(--ktm-btn-hover)] whitespace-nowrap cursor-pointer transition-colors"
                 >
-                  <span>{nextIndex === null ? 'Finish quest' : 'Next challenge'}</span>
+                  <span>{nextIndex === null ? finishLabel : 'Next challenge'}</span>
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </button>
               </div>

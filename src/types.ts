@@ -13,7 +13,7 @@ export interface QuestMeta {
   title: string;
   subtitle: string;
   category: 'Computer Science' | 'Digital Citizenship';
-  yearGroup: 'Years 3–4' | 'Years 5–6';
+  yearGroup: 'Years 3–4' | 'Years 5–6' | 'Ages 9–11';
   badgeName: string;
   description: string;
   learningAims: string[];
@@ -28,6 +28,8 @@ export interface BaseScenario {
   title: string;
   story: string;
   codeSnippet?: string;
+  /** Heading above codeSnippet. Defaults to "Code script". */
+  snippetLabel?: string;
   question: string;
   hints: [string, string, string];
   explanation: string;
