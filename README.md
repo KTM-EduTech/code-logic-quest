@@ -55,6 +55,16 @@ Multiple-choice options are shuffled each time a challenge opens. To keep the wr
 3. No environment variables or API keys are required.
 4. Ensure your Vercel configuration does **not** add `X-Frame-Options: DENY` or `SAMEORIGIN` headers if you intend to embed the site inside Google Sites.
 
+## itch.io Edition (Case 1)
+
+`itch/` holds a separate, self-contained edition: *Digital Citizenship Detective: The Case of the Suspicious Message*. It reuses the shared challenge and badge components, but has its own content (`itch/case1.json`), its own storage key, and no external images. It does not affect the main site.
+
+1. Run it locally with `bun run dev:itch` (port 3001).
+2. Build it with `bun run build:itch`. This checks `itch/case1.json` and writes to `dist-itch/`.
+3. ZIP the **contents** of `dist-itch/`, so that `index.html` is at the top level, and upload the ZIP to itch.io as an HTML project.
+
+Case content follows the same rules as the main scenarios, with 5 challenges. The correct choice also must not be the longest option.
+
 ## Embedding in Google Sites
 
 1. Open your Google Site in edit mode.

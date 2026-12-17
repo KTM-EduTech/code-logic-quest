@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "tsc --noEmit && tsx scripts/validate-content.ts && vite build",
+    "build:itch": "tsc --noEmit && tsx scripts/validate-content.ts --itch && vite build --config vite.itch.config.ts",
+    "dev:itch": "vite --config vite.itch.config.ts --port=3001",
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit"

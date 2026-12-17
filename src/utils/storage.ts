@@ -1,6 +1,8 @@
 import type { QuestId, QuestProgress, StoredAppState, ThemeMode } from '../types.ts';
 
-export const STORAGE_KEY = 'code-logic-quest:v1';
+// The itch.io build sets its own key, because itch.io games can share one browser origin.
+export const STORAGE_KEY: string =
+  import.meta.env.VITE_STORAGE_KEY ?? 'code-logic-quest:v1';
 
 const EMPTY_QUEST_PROGRESS = (): QuestProgress => ({
   completedScenarioIds: [],

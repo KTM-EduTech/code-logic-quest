@@ -46,8 +46,17 @@ function fail(errors: string[]): never {
   process.exit(1);
 }
 
-function validate(): void {
-  const filePath = path.resolve(process.cwd(), 'src/data/scenarios.json');
+interface ContentSet {
+  file: string;
+  quests: QuestId[];
+  perQuest: number;
+  /** Fail if the correct option is the longest one, because pupils can spot that pattern. */
+  checkAnswerLength?: boolean;
+}
+
+function validate({ file, quests, perQuest, checkAnswerLength = false }: ContentSet): void {
+  const expectedTotal = quests.length * perQuest;
+  const filePath = path.resolve(process.cwd(), file);
   if (!fs.existsSync(filePath)) {
     fail([`Missing scenarios file at ${filePath}`]);
   }
@@ -57,17 +66,17 @@ function validate(): void {
   try {
     scenarios = JSON.parse(raw) as Scenario[];
   } catch (err) {
-    fail([`Invalid JSON in scenarios.json: ${(err as Error).message}`]);
+    fail([`Invalid JSON in ${file}: ${(err as Error).message}`]);
   }
 
   const errors: string[] = [];
 
   if (!Array.isArray(scenarios)) {
-    fail(['scenarios.json must contain a JSON array.']);
+    fail([`${file} must contain a JSON array.`]);
   }
 
-  if (scenarios.length !== 32) {
-    errors.push(`Expected exactly 32 scenarios, found ${scenarios.length}.`);
+  if (scenarios.length !== expectedTotal) {
+    errors.push(`Expected exactly ${expectedTotal} scenarios, found ${scenarios.length}.`);
   }
 
   const seenIds = new Set<string>();
@@ -95,7 +104,7 @@ function validate(): void {
       seenIds.add(scenario.id);
     }
 
-    if (!REQUIRED_QUESTS.includes(scenario.quest)) {
+    if (!quests.includes(scenario.quest)) {
       errors.push(`${label} has unknown quest "${scenario.quest}".`);
     } else {
       questCounts[scenario.quest] += 1;
@@ -174,6 +183,15 @@ function validate(): void {
       errors.push(`${label} has invalid type "${String((scenario as { type?: unknown }).type)}".`);
     }
 
+    if (checkAnswerLength && scenario.type === 'choice' && Array.isArray(scenario.options)) {
+      const longestWrong = Math.max(
+        ...scenario.options.filter((o) => o !== scenario.correctAnswer).map((o) => o.length)
+      );
+      if (scenario.correctAnswer.length > longestWrong) {
+        errors.push(`${label} (choice) correctAnswer must not be the longest option.`);
+      }
+    }
+
     if (scenario.type === 'choice') {
       const texts = [
         scenario.story,
@@ -209,9 +227,9 @@ function validate(): void {
     }
   });
 
-  for (const quest of REQUIRED_QUESTS) {
-    if (questCounts[quest] !== 8) {
-      errors.push(`Quest "${quest}" has ${questCounts[quest]} scenarios (expected 8).`);
+  for (const quest of quests) {
+    if (questCounts[quest] !== perQuest) {
+      errors.push(`Quest "${quest}" has ${questCounts[quest]} scenarios (expected ${perQuest}).`);
     }
     if (!questTypes[quest].has('choice') || !questTypes[quest].has('order')) {
       errors.push(`Quest "${quest}" must include both "choice" and "order" interaction types.`);
@@ -222,7 +240,19 @@ function validate(): void {
     fail(errors);
   }
 
-  console.log('Content validation passed: 32 valid scenarios across 4 quests (8 per quest).');
+  console.log(
+    `Content validation passed: ${expectedTotal} valid scenarios in ${file} (${perQuest} per quest).`
+  );
 }
 
-validate();
+// "--itch" checks only the itch.io case, so the two builds cannot block each other.
+if (process.argv.includes('--itch')) {
+  validate({
+    file: 'itch/case1.json',
+    quests: ['digital-citizenship-senior'],
+    perQuest: 5,
+    checkAnswerLength: true,
+  });
+} else {
+  validate({ file: 'src/data/scenarios.json', quests: REQUIRED_QUESTS, perQuest: 8 });
+}

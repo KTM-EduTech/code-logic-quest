@@ -9,6 +9,10 @@ interface QuestCompleteViewProps {
   starsByScenario: Record<string, number>;
   onBackHome: () => void;
   onReplayQuest: () => void;
+  headingPrefix?: string;
+  shareTitle?: string;
+  shareText?: string;
+  homeLabel?: string;
 }
 
 export function QuestCompleteView({
@@ -17,6 +21,10 @@ export function QuestCompleteView({
   starsByScenario,
   onBackHome,
   onReplayQuest,
+  headingPrefix = 'Quest complete',
+  shareTitle = 'Show your teacher!',
+  shareText = 'Raise your hand or show this screen to your teacher so they can see your badge and stars.',
+  homeLabel = 'Back to all quests',
 }: QuestCompleteViewProps) {
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -46,7 +54,7 @@ export function QuestCompleteView({
           tabIndex={-1}
           className="mt-1 text-2xl font-bold text-[var(--ktm-heading)] sm:text-3xl focus:outline-none"
         >
-          Quest complete: {quest.title}
+          {headingPrefix}: {quest.title}
         </h1>
 
         <p className="mx-auto mt-3 max-w-xl text-base text-[var(--ktm-text)]">
@@ -60,10 +68,10 @@ export function QuestCompleteView({
         <div className="mx-auto mt-6 max-w-md rounded-xl border-2 border-[var(--ktm-gold)] bg-[var(--ktm-surface-subtle)] p-4">
           <div className="flex items-center justify-center gap-2.5 text-lg font-bold text-[var(--ktm-heading)]">
             <Award className="h-6 w-6 shrink-0 text-[var(--ktm-gold)]" aria-hidden="true" />
-            <span>Show your teacher!</span>
+            <span>{shareTitle}</span>
           </div>
           <p className="mt-1 text-base text-[var(--ktm-text)]">
-            Raise your hand or show this screen to your teacher so they can see your badge and stars.
+            {shareText}
           </p>
         </div>
 
@@ -100,7 +108,7 @@ export function QuestCompleteView({
             className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[var(--ktm-btn-border)] bg-[var(--ktm-btn-bg)] px-6 py-2.5 text-base font-semibold text-[var(--ktm-btn-text)] hover:bg-[var(--ktm-btn-hover)] whitespace-nowrap cursor-pointer transition-colors"
           >
             <Home className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>Back to all quests</span>
+            <span>{homeLabel}</span>
           </button>
 
           <button
